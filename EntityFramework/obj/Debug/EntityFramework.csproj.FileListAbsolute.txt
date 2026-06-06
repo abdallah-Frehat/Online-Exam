@@ -1,0 +1,12 @@
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.exe.config
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.exe
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.pdb
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.dll
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.SqlServer.dll
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.xml
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\bin\Debug\EntityFramework.SqlServer.xml
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\obj\Debug\EntityFramework.csproj.AssemblyReference.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\obj\Debug\EntityFramework.csproj.CoreCompileInputs.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\obj\Debug\EntityFramework.csproj.CopyComplete
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\obj\Debug\EntityFramework.exe
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\EntityFramework\obj\Debug\EntityFramework.pdb

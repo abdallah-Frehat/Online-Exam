@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="HopeJan2026Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Class">
+    <Key>
+      <PropertyRef Name="ClassId" />
+    </Key>
+    <Property Name="ClassId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Country">
+    <Key>
+      <PropertyRef Name="CountryId" />
+    </Key>
+    <Property Name="CountryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Students" Relationship="HopeJan2026Model.FK_Student_Country" FromRole="Country" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="Login">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="StudentId" Type="Int32" />
+    <NavigationProperty Name="Student" Relationship="HopeJan2026Model.FK_Login_Student" FromRole="Login" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="StudentTeacher">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StudentId" Type="Int32" />
+    <Property Name="TeacherId" Type="Int32" />
+    <Property Name="ClassId" Type="Int32" />
+    <Property Name="Mark" Type="Int32" />
+    <NavigationProperty Name="Teacher" Relationship="HopeJan2026Model.FK_StudentTeacher_Teacher" FromRole="StudentTeacher" ToRole="Teacher" />
+    <NavigationProperty Name="Student" Relationship="HopeJan2026Model.FK_StudentTeacher_Student" FromRole="StudentTeacher" ToRole="Student" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Mobile" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Gender" Type="Boolean" />
+  </EntityType>
+  <EntityContainer Name="HopeJan2026Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Classes" EntityType="Self.Class" />
+    <EntitySet Name="Countries" EntityType="Self.Country" />
+    <EntitySet Name="Logins" EntityType="Self.Login" />
+    <EntitySet Name="StudentTeachers" EntityType="Self.StudentTeacher" />
+    <EntitySet Name="Users" EntityType="Self.User" />
+    <EntitySet Name="Teachers" EntityType="HopeJan2026Model.Teacher" />
+    <AssociationSet Name="FK_StudentTeacher_Teacher" Association="HopeJan2026Model.FK_StudentTeacher_Teacher">
+      <End Role="Teacher" EntitySet="Teachers" />
+      <End Role="StudentTeacher" EntitySet="StudentTeachers" />
+    </AssociationSet>
+    <EntitySet Name="Students" EntityType="HopeJan2026Model.Student" />
+    <AssociationSet Name="FK_Student_Country" Association="HopeJan2026Model.FK_Student_Country">
+      <End Role="Country" EntitySet="Countries" />
+      <End Role="Student" EntitySet="Students" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Login_Student" Association="HopeJan2026Model.FK_Login_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="Login" EntitySet="Logins" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StudentTeacher_Student" Association="HopeJan2026Model.FK_StudentTeacher_Student">
+      <End Role="Student" EntitySet="Students" />
+      <End Role="StudentTeacher" EntitySet="StudentTeachers" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Teacher">
+    <Key>
+      <PropertyRef Name="TeacherId" />
+    </Key>
+    <Property Name="TeacherId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Subject" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="StudentTeachers" Relationship="HopeJan2026Model.FK_StudentTeacher_Teacher" FromRole="Teacher" ToRole="StudentTeacher" />
+  </EntityType>
+  <Association Name="FK_StudentTeacher_Teacher">
+    <End Type="HopeJan2026Model.Teacher" Role="Teacher" Multiplicity="0..1" />
+    <End Type="HopeJan2026Model.StudentTeacher" Role="StudentTeacher" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Teacher">
+        <PropertyRef Name="TeacherId" />
+      </Principal>
+      <Dependent Role="StudentTeacher">
+        <PropertyRef Name="TeacherId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Student">
+    <Key>
+      <PropertyRef Name="StudentId" />
+    </Key>
+    <Property Name="StudentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DateOfBirth" Type="DateTime" Precision="0" />
+    <Property Name="CountryId" Type="Int32" />
+    <Property Name="NationalNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <NavigationProperty Name="Country" Relationship="HopeJan2026Model.FK_Student_Country" FromRole="Student" ToRole="Country" />
+    <NavigationProperty Name="Logins" Relationship="HopeJan2026Model.FK_Login_Student" FromRole="Student" ToRole="Login" />
+    <NavigationProperty Name="StudentTeachers" Relationship="HopeJan2026Model.FK_StudentTeacher_Student" FromRole="Student" ToRole="StudentTeacher" />
+  </EntityType>
+  <Association Name="FK_Student_Country">
+    <End Type="HopeJan2026Model.Country" Role="Country" Multiplicity="0..1" />
+    <End Type="HopeJan2026Model.Student" Role="Student" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Country">
+        <PropertyRef Name="CountryId" />
+      </Principal>
+      <Dependent Role="Student">
+        <PropertyRef Name="CountryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Login_Student">
+    <End Type="HopeJan2026Model.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="HopeJan2026Model.Login" Role="Login" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="StudentId" />
+      </Principal>
+      <Dependent Role="Login">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StudentTeacher_Student">
+    <End Type="HopeJan2026Model.Student" Role="Student" Multiplicity="0..1" />
+    <End Type="HopeJan2026Model.StudentTeacher" Role="StudentTeacher" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Student">
+        <PropertyRef Name="StudentId" />
+      </Principal>
+      <Dependent Role="StudentTeacher">
+        <PropertyRef Name="StudentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

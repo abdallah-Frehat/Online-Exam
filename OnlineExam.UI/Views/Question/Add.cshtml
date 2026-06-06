@@ -1,0 +1,108 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model OnlineExam.UI.Models.QuestionModel;
+<html>
+<head>
+    <style>
+        .custom-select-tooltip {
+            position: relative; /* Needed for positioning the tooltip relative to the select */
+        }
+
+            .custom-select-tooltip:hover::after {
+                content: attr(data-tooltip); /* Get content from the data-tooltip attribute */
+                position: absolute;
+                bottom: 100%; /* Position above the element */
+                left: 50%;
+                transform: translateX(-50%);
+                /* Add your custom styles below */
+                background-color: #333;
+                color: #fff;
+                padding: 8px 12px;
+                border-radius: 4px;
+                font-size: 14px;
+                white-space: nowrap;
+                /* Make sure it's visible on hover */
+                visibility: visible;
+                opacity: 1;
+                /* Optional: Add transition effects */
+                transition: opacity 0.3s, visibility 0.3s;
+                z-index: 10;
+            }
+
+            /* Initially hide the tooltip */
+            .custom-select-tooltip::after {
+                visibility: hidden;
+                opacity: 0;
+            }
+    </style>
+</head>
+<body>
+    <form asp-action="AddNewQuestion">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    Question Name
+                    <input type="text" class="form-control" asp-for="QuestionName" maxlength="50" />
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    Write the First Answer
+                    <input type="text" class="form-control" asp-for="Answer01" maxlength="50" />
+                </div>
+                <div class="col-md-4">
+                    Write the Second Answer
+                    <input type="text" class="form-control" asp-for="Answer02" maxlength="50" />
+                </div>
+                <div class="col-md-4">
+                    Write the Third Answer
+                    <input type="text" class="form-control" asp-for="Answer03" maxlength="50" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    Correct Answer
+                    <select class="form-select" asp-for="CorrectAnswer">
+                        <option selected="selected" value="">Please Select</option>
+                        <option value="1">First Answer</option>
+                        <option value="2">Second Answer</option>
+                        <option value="3">Third Answer</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    Weight Mark
+                    <select class="form-select custom-select-tooltip" title="Please select the weigth mark for your question, taken into considerations total marks should not exceed 100%">
+                        <option selected="selected" value="">Please Select</option>
+                        <option value="2">2%</option>
+                        <option value="4">4%</option>
+                        <option value="7">7%</option>
+                        <option value="10">10%</option>
+                        <option value="12">12%</option>
+                        <option value="15">15%</option>
+                    </select>
+
+                </div>
+                <div class="col-md-4">
+                    Teacher Name
+                    <select class="form-select" asp-for="TeacherId" asp-items="@(new SelectList(ViewBag.Teachers,"TeacherId","TeacherName"))">
+                        <option selected="selected" value="">Please Select</option>
+                    </select>
+
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="submit" class="btn btn-primary" value="Add" />
+                </div>
+            </div>
+        </div>
+
+    </form>
+</body>
+</html>

@@ -1,0 +1,7 @@
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\bin\Debug\ObjectOriented.exe.config
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\bin\Debug\ObjectOriented.exe
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\bin\Debug\ObjectOriented.pdb
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\obj\Debug\ObjectOriented.csproj.AssemblyReference.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\obj\Debug\ObjectOriented.csproj.CoreCompileInputs.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\obj\Debug\ObjectOriented.exe
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\ObjectOriented\obj\Debug\ObjectOriented.pdb

@@ -1,0 +1,173 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model Hope.UI.Models.StudentModel;
+
+<html>
+<head>
+    <style>
+        .label
+        {
+            font-weight:bold;
+            font-size:17px;
+            font-family:'Times New Roman';
+        }
+    </style>
+</head>
+<body style="background-color:#c5c9e9">
+    <form asp-action="AddNewStudent">
+        <h3 style="text-align:center">Add New Student</h3>
+    <div class="row">
+        <div class="col-md-4">
+                <label class="label">      First Name</label>
+      
+            <span class="text-danger">*</span>
+            <input type="text" id="txtFirstName" maxlength="50" onkeyup="Calculate()" class="form-control" asp-for="FirstName"  />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+                <label class="label">
+                    Last Name</label>
+            <span class="text-danger">*</span>
+                <input type="text" class="form-control" id="txtLastName" onkeyup="Calculate()" asp-for="LastName" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+                <label class="label">
+                    Date Of Birth</label>
+            <span class="text-danger">*</span>
+            <input type="date" class="form-control" asp-for="DateOfBirth" />
+                <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+                <label class="label">
+                    National Number</label>
+            <input type="text" class="form-control" asp-for="NationalNumber" />
+        </div>
+        <div class="col-md-4">
+                <label class="label">
+                    Email</label>
+            <span class="text-danger">*</span>
+            <input type="text" class="form-control" asp-for="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+                <label class="label">
+                    User Name</label>
+            <input type="text" class="form-control" asp-for="UserName" />
+             
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            Full Name
+            <input type="text" class="form-control" id="txtFullName" />
+        </div>
+            <div class="col-md-4">
+                Comments
+                <textarea class="form-control" id="txtComment" rows="3" onkeyup="CalcuateLength()"></textarea>
+                <label id="lblNote"></label>
+                </div>
+                <div class="col-md-4">
+                    Mobile
+                <input type="text" class="form-control" onkeypress="return IsNumber(event)" />
+                </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <input type="submit" onclick="Test()" value="Save" class="btn btn-primary" />
+            <button value="Cancel" class="btn btn-danger">Cancel</button>
+          
+        </div>
+    </div>
+    </form>
+
+
+
+    <script>
+        function CalcuateLength()
+        {
+           
+            const str = document.getElementById('txtComment').value;
+            var Len = str.length;
+       
+
+
+            if (Len < 20) 
+            {
+                document.getElementById('lblNote').innerHTML = 'You entered ' + Len + ' chars of ' + (100 - Len);
+                document.getElementById('lblNote').style.color = 'Black';
+            }
+
+            if (Len < 50 && Len > 20) {
+                document.getElementById('lblNote').innerHTML = 'You entered ' + Len + ' chars of ' + (100 - Len);
+                document.getElementById('lblNote').style.color = 'Green';
+            }
+            if (Len > 50) {
+                document.getElementById('lblNote').innerHTML = 'You entered ' + Len + ' chars of ' + (100 - Len);
+                document.getElementById('lblNote').style.color = 'Orange';
+            }
+
+            if (Len > 80) {
+                document.getElementById('lblNote').innerHTML = 'You entered ' + Len + ' chars of ' + (100 - Len);
+                document.getElementById('lblNote').style.color = 'Red';
+                document.getElementById('lblNote').style.fontSize = '18px';
+            }
+
+            if (Len > 100) {
+                document.getElementById('lblNote').innerHTML = 'You entered ' + Len + ' chars of ' + (100 - Len);
+                document.getElementById('txtComment').value = str.substring(0, 100);
+            }
+           
+        }
+
+
+        function Test() { 
+            //alert('Ahmad');
+
+            //alert(document.getElementById('txtFirstName').value);
+
+            document.getElementById('txtFullName').value = document.getElementById('txtFirstName').value;
+        }
+
+
+        function Calculate() {
+
+            document.getElementById('txtFullName').value = document.getElementById('txtFirstName').value
+                + ' ' + document.getElementById('txtLastName').value
+        }
+
+
+        function IsNumber(event) {
+
+            let charCode = (event.which) ? event.which : event.keyCode;
+            alert(charCode);
+            if (charCode > 48 && charCode < 58)
+                return true;
+            else
+                return false;
+
+        }
+
+        function myFunction(event) {
+            let value = event.which;
+            alert(value);
+        }
+
+
+    </script>
+
+
+</body>
+
+ @section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+ }
+</html>

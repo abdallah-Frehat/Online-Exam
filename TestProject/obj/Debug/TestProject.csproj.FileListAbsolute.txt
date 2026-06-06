@@ -1,0 +1,10 @@
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\bin\Debug\TestProject.dll
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\bin\Debug\TestProject.pdb
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\bin\Debug\Introduction.exe
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\bin\Debug\Introduction.pdb
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\bin\Debug\Introduction.exe.config
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\obj\Debug\TestProject.csproj.AssemblyReference.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\obj\Debug\TestProject.csproj.CoreCompileInputs.cache
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\obj\Debug\TestProject.csproj.CopyComplete
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\obj\Debug\TestProject.dll
+D:\TheHope\Project_SourceCode\2026\HopeJanBasic\TestProject\obj\Debug\TestProject.pdb
